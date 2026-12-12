@@ -1,0 +1,48 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    display: grid;
+    min-height: 100vh;
+    height: 100%;
+    grid-template-columns: 10% 80% 10%; 
+    grid-template-rows: 5% 90% 5%;
+}
+section{
+    grid-row: 2;
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 30% 70%;
+    }
+.divForfilter{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+}
+.CategoryDiv{
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+}
+.divForInputChance{
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+}
+.mainDiv{
+    display: flex;
+    gap: 5px;
+}
+.addNewDiv{
+    display: flex;
+}
+.Container{
+    display: flex;
+    flex-direction: column;
+    justify-content:space-between;
+    align-items: center;
+    grid-column: 2;
+}
