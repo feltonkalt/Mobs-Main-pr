@@ -10,19 +10,36 @@
 </head>
 <body>
     <section>
+        <div class="divForfilter">
         <div class="CategoryDiv">
-            <input type="checkbox">
+            <label for="Behavior">Поведение дружелюбное</label>
+            <input type="checkbox" id="BehaviorFriendly">
+            <label for="BiomWater">Водный</label>
+            <input type="checkbox" id="BiomWater">
+            <label for="BiomMountainous">Горное</label>
+            <input type="checkbox" id="BiomMountainous">
+            <label for="BiomForest">лесное</label>
+            <input type="checkbox" id="BiomForest">
         </div>
+        <div class="divForInputChance">
+        <p>Шанс встретить:</p>
+        <label for="MinimumChanceInput">От</label>
+        <input type="text" id="MinimumChanceInput">
+        <label for="MaxChanceInput">До</label>
+        <input type="text" id="MaxChanceInput">
+    </div>
+    </div>
         <div class="mainDiv">
             <div class="SearchDiv">
-
+                <input type="text" id="SearchItemInp">
+                <button id="SearchBtn">Найти</button>
             </div>
             <div class="CardDiv">
                 <Ul id="CardsUl">
                 
                 </Ul>
                 <div class="addNewDiv">
-
+                    <button id="AddBtn">Добавить карточку</button>
                 </div>
             </div>
         </div>
