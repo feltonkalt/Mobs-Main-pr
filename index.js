@@ -1,19 +1,25 @@
 const Animal = [
-    {name: 'Аксолотль', health: 14, biom: 'Водный',
-    behaviour:'Дружелюбное', decsription: 'это дружелюбный моб, обитающий в воде', 
-    classification:'Водный моб', chanceMeet: 25 , img:'images/Axolotl_Idle_Floor_Underwater.gif' },
-    {name: 'Пчела', health: 10, biom: 'Горные луга',
-    behaviour:'Нейтральное', decsription: ' летающий нейтральный моб, живущий в ульях и пчелиных гнёздах. Игрока, спровоцировавшего пчелу, атакует рой, который отравляет его', 
-    classification:'Членистоногое', chanceMeet: 100 , img: 'images/Bee_JE1.gif' },
-    {name: 'Лиса', health: 10, biom: 'Тайга',
-    behaviour:'Дружелюбное', decsription: 'это дружночной нейтральный моб, который спаунится в биомах тайги, подзолистой тайги и заснеженной тайгиелюбный моб, обитающий в воде', 
-    classification:'Животное', chanceMeet: 80 , img: 'images/Fox_JE1_BE1.png' },
+    {
+        name: 'Аксолотль', health: 14, biom: 'Водный',
+        behaviour: 'Дружелюбное', decsription: 'это дружелюбный моб, обитающий в воде',
+        classification: 'Водный моб', chanceMeet: 25, img: 'images/Axolotl_Idle_Floor_Underwater.gif'
+    },
+    {
+        name: 'Пчела', health: 10, biom: 'Горные луга',
+        behaviour: 'Нейтральное', decsription: ' летающий нейтральный моб, живущий в ульях и пчелиных гнёздах. Игрока, спровоцировавшего пчелу, атакует рой, который отравляет его',
+        classification: 'Членистоногое', chanceMeet: 100, img: 'images/Bee_JE1.gif'
+    },
+    {
+        name: 'Лиса', health: 10, biom: 'Тайга',
+        behaviour: 'Дружелюбное', decsription: 'это дружночной нейтральный моб, который спаунится в биомах тайги, подзолистой тайги и заснеженной тайгиелюбный моб, обитающий в воде',
+        classification: 'Животное', chanceMeet: 80, img: 'images/Fox_JE1_BE1.png'
+    },
 ];
- //checkbox
-const behaviourFriendly = document.getElementById('Behaviorfriendly');
+//checkbox
+const behaviourFriendly = document.getElementById('BehaviorFriendly');
 const biomWater = document.getElementById('BiomWater');
 const biomMountainous = document.getElementById('BiomMountainous');
-const BiomForest = document.getElementById('BiomForest');
+const biomForest = document.getElementById('BiomForest');
 
 //inputChance
 const minimumChanceInput = document.getElementById('MinimumChanceInput');
@@ -32,11 +38,65 @@ const AddBtn = document.getElementById('AddBtn');
 
 renderCards();
 
-function renderCards(){
+
+
+behaviourFriendly.addEventListener('change', () => {
+    renderCards();
+});
+
+biomWater.addEventListener('change', () => {
+    renderCards();
+});
+
+biomMountainous.addEventListener('change', () => {
+    renderCards();
+});
+
+biomForest.addEventListener('change', () => {
+    renderCards();
+});
+
+chanceInputBtn.addEventListener('click', () => {
+    renderCards();
+});
+
+
+function renderCards() {
     cardsUl.innerHTML = '';
 
-    Animal.forEach((card, index) => {
-        
+    const minimumChanceInputVal = minimumChanceInput.value.trim();
+    const maxChanceInputVal = maxChanceInput.value.trim();
+
+    const searchItemInpVal = searchItemInp.value.trim();
+
+    let FilteredAnimal = Animal.filter((animal, index) => {
+        if (behaviourFriendly.checked) {
+            return Animal[index].behaviour == 'Дружелюбное';
+        }
+        else {
+            return Animal;
+        }
+    });
+
+    FilteredAnimal = FilteredAnimal.filter((animal, index) => {
+        if (biomMountainous.checked) {
+            return FilteredAnimal[index].biom === 'Горные луга';
+        }
+        if (biomWater.checked) {
+            return FilteredAnimal[index].biom === 'Водный';
+        }
+        if (biomForest.checked) {
+            console.log(FilteredAnimal[index].biom)
+            return FilteredAnimal[index].biom === 'Тайга';
+        }
+        else {
+            return animal
+        }
+    });
+
+
+    FilteredAnimal.forEach((card, index) => {
+
         const item = document.createElement('div');
         item.className = 'DivItem';
 
@@ -45,7 +105,7 @@ function renderCards(){
         imgCard.src = Animal[index].img
         imgCard.width = 100;
         imgCard.height = 100;
-        
+
         const divtext = document.createElement('div');
         divtext.className = 'DivText';
 
@@ -55,11 +115,11 @@ function renderCards(){
 
         const healthCard = document.createElement('p');
         healthCard.className = 'HealthCard';
-        healthCard.textContent = Animal[index].health;
+        healthCard.textContent = `Здоровье: ${Animal[index].health}`;
 
         const biomCard = document.createElement('p');
         biomCard.className = 'BiomCard';
-        biomCard.textContent = Animal[index].biom;
+        biomCard.textContent = `Биом: ${Animal[index].biom}`;
 
         divtext.append(tittleCard, healthCard, biomCard);
         item.append(imgCard, divtext);
