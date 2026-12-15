@@ -13,8 +13,9 @@ body{
 section{
     grid-row: 2;
     grid-column: 2;
-    display: grid;
-    grid-template-columns: 30% 70%;
+    display: flex;
+    justify-content: center;
+    gap: 20%;
     }
 .divForfilter{
     display: flex;
@@ -42,7 +43,13 @@ section{
 .Container{
     display: flex;
     flex-direction: column;
-    justify-content:space-between;
+    justify-content: flex-start;
     align-items: center;
     grid-column: 2;
+}
+ul{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
 }

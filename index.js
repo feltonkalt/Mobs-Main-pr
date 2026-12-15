@@ -28,3 +28,42 @@ const cardsUl = document.getElementById('CardsUl');
 
 //addCard
 const AddBtn = document.getElementById('AddBtn');
+
+
+renderCards();
+
+function renderCards(){
+    cardsUl.innerHTML = '';
+
+    Animal.forEach((card, index) => {
+        
+        const item = document.createElement('div');
+        item.className = 'DivItem';
+
+        const imgCard = document.createElement('img');
+        imgCard.className = 'ImgCard';
+        imgCard.src = Animal[index].img
+        imgCard.width = 100;
+        imgCard.height = 100;
+        
+        const divtext = document.createElement('div');
+        divtext.className = 'DivText';
+
+        const tittleCard = document.createElement('h1');
+        tittleCard.className = 'TittleCard';
+        tittleCard.textContent = Animal[index].name;
+
+        const healthCard = document.createElement('p');
+        healthCard.className = 'HealthCard';
+        healthCard.textContent = Animal[index].health;
+
+        const biomCard = document.createElement('p');
+        biomCard.className = 'BiomCard';
+        biomCard.textContent = Animal[index].biom;
+
+        divtext.append(tittleCard, healthCard, biomCard);
+        item.append(imgCard, divtext);
+        cardsUl.append(item);
+
+    });
+}
