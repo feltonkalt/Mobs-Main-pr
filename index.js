@@ -64,8 +64,9 @@ chanceInputBtn.addEventListener('click', () => {
 function renderCards() {
     cardsUl.innerHTML = '';
 
-    const minimumChanceInputVal = minimumChanceInput.value.trim();
-    const maxChanceInputVal = maxChanceInput.value.trim();
+    const minimumChanceInputVal = +minimumChanceInput.value;
+    const maxChanceInputVal = +maxChanceInput.value;
+    console.log(maxChanceInputVal)
 
     const searchItemInpVal = searchItemInp.value.trim();
 
@@ -95,14 +96,28 @@ function renderCards() {
     });
 
 
-    FilteredAnimal.forEach((card, index) => {
+    FilteredAnimal = FilteredAnimal.filter((animal) => {
+        if (minimumChanceInput.value !== '' && animal.chanceMeet < +minimumChanceInput.value) {
+            return false;
+        }
+        if (maxChanceInput.value !== '' && animal.chanceMeet > +maxChanceInput.value) {
+            return false;
+        }
+        else {
+            return true;
+        }
 
+
+    });
+
+
+    FilteredAnimal.forEach((card) => {
         const item = document.createElement('div');
         item.className = 'DivItem';
 
         const imgCard = document.createElement('img');
         imgCard.className = 'ImgCard';
-        imgCard.src = Animal[index].img
+        imgCard.src = card.img;
         imgCard.width = 100;
         imgCard.height = 100;
 
@@ -111,19 +126,18 @@ function renderCards() {
 
         const tittleCard = document.createElement('h1');
         tittleCard.className = 'TittleCard';
-        tittleCard.textContent = Animal[index].name;
+        tittleCard.textContent = card.name;
 
         const healthCard = document.createElement('p');
         healthCard.className = 'HealthCard';
-        healthCard.textContent = `Здоровье: ${Animal[index].health}`;
+        healthCard.textContent = `Здоровье: ${card.health}`;
 
         const biomCard = document.createElement('p');
         biomCard.className = 'BiomCard';
-        biomCard.textContent = `Биом: ${Animal[index].biom}`;
+        biomCard.textContent = `Биом: ${card.biom}`;
 
         divtext.append(tittleCard, healthCard, biomCard);
         item.append(imgCard, divtext);
         cardsUl.append(item);
-
     });
 }
