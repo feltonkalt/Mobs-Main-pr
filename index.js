@@ -59,12 +59,15 @@ biomForest.addEventListener('change', () => {
 chanceInputBtn.addEventListener('click', () => {
     renderCards();
 });
+searchBtn.addEventListener('click', () => {
+    renderCards();
+});
+
 
 
 function renderCards() {
     cardsUl.innerHTML = '';
 
-    const minimumChanceInputVal = +minimumChanceInput.value;
     const maxChanceInputVal = +maxChanceInput.value;
     console.log(maxChanceInputVal)
 
@@ -91,7 +94,7 @@ function renderCards() {
             return FilteredAnimal[index].biom === 'Тайга';
         }
         else {
-            return animal
+            return animal;
         }
     });
 
@@ -106,9 +109,16 @@ function renderCards() {
         else {
             return true;
         }
-
-
     });
+
+    FilteredAnimal = FilteredAnimal.filter((animal) => {
+        if (searchItemInpVal !== '' && searchItemInpVal !== animal.name) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    })
 
 
     FilteredAnimal.forEach((card) => {
@@ -141,3 +151,4 @@ function renderCards() {
         cardsUl.append(item);
     });
 }
+
