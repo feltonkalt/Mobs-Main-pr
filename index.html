@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,47 +8,53 @@
     <title>Document</title>
     <script src="index.js" defer></script>
     <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" class="NotoSans">
 </head>
+
 <body>
     <section>
         <div class="divForfilter">
-        <div class="CategoryDiv">
-            <label for="BehaviorFriendly">Дружелюбное</label>
-            <input type="checkbox" id="BehaviorFriendly">
-            <label for="BiomWater">Водный</label>
-            <input type="checkbox" id="BiomWater">
-            <label for="BiomMountainous">Горное</label>
-            <input type="checkbox" id="BiomMountainous">
-            <label for="BiomForest">Лесное</label>
-            <input type="checkbox" id="BiomForest">
-        </div>
-        <div class="divForInputChance">
-        <p>Шанс встретить:</p>
-        <label for="MinimumChanceInput">От</label>
-        <input type="text" id="MinimumChanceInput">
-        <label for="MaxChanceInput">До</label>
-        <input type="text" id="MaxChanceInput">
-        <button id="ChanceInputBtn"> Найти </button>
-    </div>
-    </div>
-    <div class="Container">
-        <div class="mainDiv">
-            <div class="SearchDiv">
-                <input type="text" id="SearchItemInp">
-                <button id="SearchBtn">Найти</button>
+            <div class="CategoryDiv">
+                <label for="BehaviorFriendly">Дружелюбное</label>
+                <input type="checkbox" id="BehaviorFriendly">
+                <label for="BiomWater">Водный</label>
+                <input type="checkbox" id="BiomWater">
+                <label for="BiomMountainous">Горное</label>
+                <input type="checkbox" id="BiomMountainous">
+                <label for="BiomForest">Лесное</label>
+                <input type="checkbox" id="BiomForest">
+            </div>
+            <div class="divForInputChance">
+                <p>Шанс встретить:</p>
+                <label for="MinimumChanceInput">От</label>
+                <input type="text" id="MinimumChanceInput">
+                <label for="MaxChanceInput">До</label>
+                <input type="text" id="MaxChanceInput">
+                <button id="ChanceInputBtn"> Найти </button>
             </div>
         </div>
-        <div class="CardDiv">
-            <Ul id="CardsUl">
-            </Ul>
+        <div class="Container">
+            <div class="mainDiv">
+                <div class="SearchDiv">
+                    <input type="text" id="SearchItemInp">
+                    <button id="SearchBtn">Найти</button>
+                </div>
+            </div>
+            <div class="CardDiv">
+                <Ul id="CardsUl">
+                </Ul>
+            </div>
+            <div class="addNewDiv">
+                <button id="AddBtn">Добавить карточку</button>
+            </div>
         </div>
-        <div class="addNewDiv">
-            <button id="AddBtn">Добавить карточку</button>
-        </div>
-    </div>
-    <div id="AddNewCard">
+        <div id="AddNewCard">
 
-    </div>
+        </div>
     </section>
 </body>
+
 </html>

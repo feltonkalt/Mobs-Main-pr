@@ -1,55 +1,127 @@
+.noto-sans-NotoSans {
+    font-family: "Noto Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+
 * {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 }
-body{
+
+body {
     display: grid;
     min-height: 100vh;
     height: 100%;
-    grid-template-columns: 10% 80% 10%; 
+    grid-template-columns: 10% 80% 10%;
     grid-template-rows: 5% 90% 5%;
+    background-image: url(images/30c46b63cbe4c39469be0554032ca659.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
-section{
+
+section {
+    display: grid;
     grid-row: 2;
     grid-column: 2;
+    gap: 10%;
+    background-color: rgba(0, 0, 0, 0.558);
+    border-radius: 10px;
+    padding: 15px;
+    width: auto;
+    height: auto;
+    grid-template-columns: auto auto auto;
+}
+
+.divForfilter {
     display: flex;
-    justify-content: center;
-    gap: 20%;
-    }
-.divForfilter{
-    display: flex;
+    grid-row: 1;
+    grid-column: 1;
     flex-direction: column;
     gap: 20px;
-    align-items: flex-start;
+
 }
-.CategoryDiv{
+
+.CategoryDiv {
     display: flex;
     gap: 5px;
     flex-direction: column;
 }
-.divForInputChance{
+
+.divForInputChance {
     display: flex;
     gap: 5px;
     flex-direction: column;
 }
-.mainDiv{
+
+.mainDiv {
     display: flex;
     gap: 5px;
+    justify-content: center;
 }
-.addNewDiv{
+
+.addNewDiv {
     display: flex;
 }
-.Container{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
+
+.Container {
     grid-column: 2;
+    display: grid;
+    grid-template-rows: 10% 80% 10%;
 }
-ul{
+
+ul {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 25px;
+}
+
+.DivItem {
+    background-color: #1e1e1e;
+    word-wrap: break-word;
+    min-width: 170px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    border-style: dotted;
+    border-radius: 5px;
+    border-color: rgb(93, 93, 93);
+    box-shadow: 2px 10px 10px rgba(0, 0, 0, 0.648);
+}
+.DivItem:hover {
+    background-color: #4b4b4b;
+}
+
+.DivText {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.TittleCard {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 28px;
+    color: rgb(172, 201, 105);
+}
+
+.HealthCard {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 12px;
+    color: rgb(201, 105, 105);
+}
+
+.BiomCard {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 15px;
+    color: rgb(201, 145, 105);
 }

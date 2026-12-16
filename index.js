@@ -110,6 +110,7 @@ function renderCards() {
     FilteredAnimal.forEach((card) => {
         const item = document.createElement('div');
         item.className = 'DivItem';
+        item.width = 170;
 
         const imgCard = document.createElement('img');
         imgCard.className = 'ImgCard';
