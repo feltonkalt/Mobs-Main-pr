@@ -15,31 +15,25 @@ const Animal = [
         classification: 'Животное', chanceMeet: 80, img: 'images/Fox_JE1_BE1.png'
     },
 ];
-//checkbox
+
 const behaviourFriendly = document.getElementById('BehaviorFriendly');
 const biomWater = document.getElementById('BiomWater');
 const biomMountainous = document.getElementById('BiomMountainous');
 const biomForest = document.getElementById('BiomForest');
 
-//inputChance
 const minimumChanceInput = document.getElementById('MinimumChanceInput');
 const maxChanceInput = document.getElementById('MaxChanceInput');
 const chanceInputBtn = document.getElementById('ChanceInputBtn');
 
-//search
 const searchItemInp = document.getElementById('SearchItemInp');
 const searchBtn = document.getElementById('SearchBtn');
 
 const cardsUl = document.getElementById('CardsUl');
 
-//addCard
 const AddBtn = document.getElementById('AddBtn');
 const addNewCard = document.getElementById('AddNewCard');
 
-
 renderCards();
-
-
 
 behaviourFriendly.addEventListener('change', () => {
     renderCards();
@@ -60,47 +54,41 @@ biomForest.addEventListener('change', () => {
 chanceInputBtn.addEventListener('click', () => {
     renderCards();
 });
+
 searchBtn.addEventListener('click', () => {
     renderCards();
 });
+
 AddBtn.addEventListener('click', () => {
+    if (addNewCard.children.length > 0) return;
     addCardFunc();
 });
-
 
 function renderCards() {
     cardsUl.innerHTML = '';
 
     const maxChanceInputVal = +maxChanceInput.value;
-    console.log(maxChanceInputVal)
-
     const searchItemInpVal = searchItemInp.value.trim();
 
-    let FilteredAnimal = Animal.filter((animal, index) => {
-        if (behaviourFriendly.checked) {
-            return Animal[index].behaviour == 'Дружелюбное';
+    let FilteredAnimal = Animal.filter((animal) => {
+        if (behaviourFriendly.checked && animal.behaviour !== 'Дружелюбное') {
+            return false;
         }
-        else {
-            return Animal;
-        }
+        return true;
     });
 
-    FilteredAnimal = FilteredAnimal.filter((animal, index) => {
-        if (biomMountainous.checked) {
-            return FilteredAnimal[index].biom === 'Горные луга';
+    FilteredAnimal = FilteredAnimal.filter((animal) => {
+        if (biomMountainous.checked && animal.biom !== 'Горные луга') {
+            return false;
         }
-        if (biomWater.checked) {
-            return FilteredAnimal[index].biom === 'Водный';
+        if (biomWater.checked && animal.biom !== 'Водный') {
+            return false;
         }
-        if (biomForest.checked) {
-            console.log(FilteredAnimal[index].biom)
-            return FilteredAnimal[index].biom === 'Тайга';
+        if (biomForest.checked && animal.biom !== 'Тайга') {
+            return false;
         }
-        else {
-            return animal;
-        }
+        return true;
     });
-
 
     FilteredAnimal = FilteredAnimal.filter((animal) => {
         if (minimumChanceInput.value !== '' && animal.chanceMeet < +minimumChanceInput.value) {
@@ -109,20 +97,15 @@ function renderCards() {
         if (maxChanceInput.value !== '' && animal.chanceMeet > +maxChanceInput.value) {
             return false;
         }
-        else {
-            return true;
-        }
+        return true;
     });
 
     FilteredAnimal = FilteredAnimal.filter((animal) => {
         if (searchItemInpVal !== '' && searchItemInpVal !== animal.name) {
             return false;
         }
-        else {
-            return true;
-        }
-    })
-
+        return true;
+    });
 
     FilteredAnimal.forEach((card) => {
         const item = document.createElement('div');
@@ -155,25 +138,13 @@ function renderCards() {
     });
 }
 
-
-
-
-function AddInformationInArray(){
-
-}
-
-
 function addCardFunc() {
-
     const itemNew = document.createElement('div');
     itemNew.className = 'itemNew';
 
-
     const h1AddCard = document.createElement('h1');
     h1AddCard.className = 'h1AddCard';
-    h1AddCard.textContent = 'Добавление новой карточки'
-
-
+    h1AddCard.textContent = 'Добавление новой карточки';
 
     const divForInformationTittle = document.createElement('div');
     divForInformationTittle.className = 'divForInformation';
@@ -185,7 +156,6 @@ function addCardFunc() {
     const inputTittle = document.createElement('input');
     inputTittle.className = 'inputNewCard';
 
-
     const divForInformationHealth = document.createElement('div');
     divForInformationHealth.className = 'divForInformation';
 
@@ -196,8 +166,6 @@ function addCardFunc() {
     const inputHealth = document.createElement('input');
     inputHealth.className = 'inputNewCard';
 
-
-
     const DivForSelect = document.createElement('div');
     DivForSelect.className = 'SelectNewCard';
 
@@ -206,14 +174,12 @@ function addCardFunc() {
     pBiom.textContent = 'Выберите биом обитания моба';
 
     const BiomSelect = document.createElement('select');
-    const optionsData = ['Водный', 'Горное', 'Лесное'];
+    const optionsData = ['Водный', 'Горные луга', 'Тайга'];
 
     optionsData.forEach(text => {
         const option = new Option(text, text);
         BiomSelect.add(option);
     });
-
-
 
     const divForBehaviour = document.createElement('div');
     divForBehaviour.className = 'divForBehaviour';
@@ -229,12 +195,10 @@ function addCardFunc() {
         behaviourSelect.add(option);
     });
 
-
-
     const classificationDiv = document.createElement('div');
     classificationDiv.className = 'classificationDiv';
 
-    const pClassification = document.createElement('p')
+    const pClassification = document.createElement('p');
     pClassification.textContent = 'Выберите класс';
     pClassification.className = 'pAddCard';
 
@@ -245,7 +209,6 @@ function addCardFunc() {
         classificationSelect.add(option);
     });
 
-
     const divForInformationChance = document.createElement('div');
     divForInformationChance.className = 'divForInformation';
 
@@ -253,10 +216,9 @@ function addCardFunc() {
     pchanceMeet.className = 'pAddCard';
     pchanceMeet.textContent = 'Введите шанс встретить моба';
 
-    const inpchanceMeet = document.createElement('input')
+    const inpchanceMeet = document.createElement('input');
     inpchanceMeet.className = 'inputNewCard';
 
-    
     const divForInformationImg = document.createElement('div');
     divForInformationImg.className = 'divForInformation';
 
@@ -264,14 +226,31 @@ function addCardFunc() {
     pImg.className = 'pAddCard';
     pImg.textContent = 'Вставьте ссылку на картинку';
 
-    const inpImg = document.createElement('input')
+    const inpImg = document.createElement('input');
     inpImg.className = 'inputNewCard';
-
 
     const AddbtnC = document.createElement('button');
     AddbtnC.className = 'AddbtnC';
-    AddBtn.addEventListener( 'click', () => {
-        AddInformationInArray()
+    AddbtnC.textContent = 'Добавить';
+    AddbtnC.addEventListener('click', () => {
+        const newAnimal = {
+            name: inputTittle.value.trim(),
+            health: +inputHealth.value,
+            biom: BiomSelect.value,
+            behaviour: behaviourSelect.value,
+            classification: classificationSelect.value,
+            chanceMeet: +inpchanceMeet.value,
+            img: inpImg.value.trim()
+        };
+
+        if (!newAnimal.name || !newAnimal.img) {
+            alert('Заполните название и ссылку на картинку');
+            return;
+        }
+
+        Animal.push(newAnimal);
+        addNewCard.innerHTML = '';
+        renderCards();
     });
 
     divForInformationTittle.append(pTittle, inputTittle);
@@ -283,11 +262,11 @@ function addCardFunc() {
     divForBehaviour.append(pbehaviour, behaviourSelect);
     classificationDiv.append(pClassification, classificationSelect);
 
-
-    itemNew.append(h1AddCard, divForInformationTittle, divForInformationHealth, divForInformationChance, 
-        divForInformationImg, DivForSelect, divForBehaviour, classificationDiv, AddbtnC
+    itemNew.append(
+        h1AddCard, divForInformationTittle, divForInformationHealth,
+        divForInformationChance, divForInformationImg,
+        DivForSelect, divForBehaviour, classificationDiv, AddbtnC
     );
-    
-    addNewCard.append(itemNew);
 
+    addNewCard.append(itemNew);
 }
